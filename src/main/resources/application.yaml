@@ -1,3 +1,36 @@
 spring:
+  config:
+    import: optional:file:.env[.properties]
   application:
     name: TaskTimeTrackerAPI
+
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  liquibase:
+    enabled: true
+    change-log: classpath:/db/changelog/db.changelog-master.xml
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api/v1
+
+springdoc:
+  swagger-ui:
+    operationsSorter: method
+    tags-sorter: alpha
+    doc-expansion: list
+    display-request-duration: true
+    try-it-out-enabled: true
+    with-credentials: true
+
+app:
+  i18n:
+    basename: classpath:i18n/messages/messages,classpath:i18n/errors/errors,classpath:i18n/validations/validations
+    encoding: UTF-8
+    fallback-to-system-locale: false
+    cache-seconds: 0
