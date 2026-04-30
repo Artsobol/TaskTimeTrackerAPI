@@ -6,8 +6,8 @@ import io.github.artsobol.tasktimetrackerapi.feature.auth.auth.dto.request.Refre
 import io.github.artsobol.tasktimetrackerapi.feature.auth.auth.dto.response.AuthResponse;
 import io.github.artsobol.tasktimetrackerapi.feature.auth.auth.service.RefreshService;
 import io.github.artsobol.tasktimetrackerapi.feature.auth.refreshtoken.dto.request.RotateRefreshTokenRequest;
-import io.github.artsobol.tasktimetrackerapi.infrastructure.web.error.dto.ErrorResponse;
-import io.github.artsobol.tasktimetrackerapi.infrastructure.web.error.dto.ValidationErrorResponse;
+import io.github.artsobol.tasktimetrackerapi.infrastructure.error.dto.ErrorResponse;
+import io.github.artsobol.tasktimetrackerapi.infrastructure.error.dto.ValidationErrorResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;

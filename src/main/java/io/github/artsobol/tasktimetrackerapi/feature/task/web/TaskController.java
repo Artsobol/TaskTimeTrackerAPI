@@ -1,10 +1,11 @@
 package io.github.artsobol.tasktimetrackerapi.feature.task.web;
 
-import io.github.artsobol.tasktimetrackerapi.infrastructure.error.dto.ErrorResponse;
-import io.github.artsobol.tasktimetrackerapi.infrastructure.error.dto.ValidationErrorResponse;
+import io.github.artsobol.tasktimetrackerapi.config.openapi.ProtectedEndpoint;
 import io.github.artsobol.tasktimetrackerapi.feature.task.dto.request.CreateTaskRequest;
 import io.github.artsobol.tasktimetrackerapi.feature.task.dto.response.TaskResponse;
 import io.github.artsobol.tasktimetrackerapi.feature.task.service.TaskService;
+import io.github.artsobol.tasktimetrackerapi.infrastructure.error.dto.ErrorResponse;
+import io.github.artsobol.tasktimetrackerapi.infrastructure.error.dto.ValidationErrorResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -30,6 +31,7 @@ import static io.github.artsobol.tasktimetrackerapi.utils.UriUtils.buildLocation
 @Validated
 @RestController
 @Tag(name = "Task")
+@ProtectedEndpoint
 @RequestMapping("/tasks")
 @RequiredArgsConstructor
 public class TaskController {

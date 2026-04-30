@@ -1,8 +1,8 @@
 package io.github.artsobol.tasktimetrackerapi.security.jwt;
 
-import io.github.artsobol.tasktimetrackerapi.infrastructure.localization.MessageService;
-import io.github.artsobol.tasktimetrackerapi.infrastructure.web.error.dto.ErrorResponse;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import io.github.artsobol.tasktimetrackerapi.infrastructure.error.dto.ErrorResponse;
+import io.github.artsobol.tasktimetrackerapi.infrastructure.localization.MessageService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;

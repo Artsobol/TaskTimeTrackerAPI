@@ -8,6 +8,7 @@
     <include file="001-create-task.xml" relativeToChangelogFile="true"/>
     <include file="002-create-users.xml" relativeToChangelogFile="true"/>
     <include file="003-create-refresh-tokens.xml" relativeToChangelogFile="true"/>
+    <include file="004-create-time-records.xml" relativeToChangelogFile="true"/>
 
     <changeSet id="add-tag-0.0.1" author="artsobol">
         <tagDatabase tag="v.0.0.1"/>

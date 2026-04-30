@@ -1,5 +1,6 @@
 package io.github.artsobol.tasktimetrackerapi.security.config;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import io.github.artsobol.tasktimetrackerapi.config.properties.security.JwtProperties;
 import io.github.artsobol.tasktimetrackerapi.feature.auth.refreshtoken.service.RefreshTokenService;
 import io.github.artsobol.tasktimetrackerapi.feature.user.service.UserFinder;
@@ -9,7 +10,6 @@ import io.github.artsobol.tasktimetrackerapi.security.jwt.JwtAuthenticationEntry
 import io.github.artsobol.tasktimetrackerapi.security.jwt.JwtAuthenticationFilter;
 import io.github.artsobol.tasktimetrackerapi.security.jwt.JwtTokenProvider;
 import io.github.artsobol.tasktimetrackerapi.security.user.UserDetailsServiceImpl;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -32,11 +32,6 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @EnableMethodSecurity
 @RequiredArgsConstructor
 public class SecurityConfig {
-
-    private static final String[] PUBLIC_GET_ENDPOINTS = {
-            "/tasks/*",
-    };
-
     private static final String[] PUBLIC_POST_ENDPOINTS = {
             "/auth/register",
             "/auth/login",
@@ -55,10 +50,6 @@ public class SecurityConfig {
                 .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**", "/error")
-                        .permitAll()
-                        .requestMatchers(HttpMethod.GET, "/profiles/me")
-                        .authenticated()
-                        .requestMatchers(HttpMethod.GET, PUBLIC_GET_ENDPOINTS)
                         .permitAll()
                         .requestMatchers(HttpMethod.POST, PUBLIC_POST_ENDPOINTS)
                         .permitAll()
